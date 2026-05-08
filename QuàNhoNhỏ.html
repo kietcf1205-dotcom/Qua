@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For You ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background-color: #0d0d12; 
+            color: #ffffff; 
+            overflow-x: hidden; 
+        }
+
+        /* --- MÀN HÌNH 1: ĐẬP HỘP --- */
+        #unboxing-screen {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px;
+            background: radial-gradient(circle at center, #2a2a35 0%, #0d0d12 100%);
+            transition: opacity 0.8s ease-out;
+        }
+        .box-wrapper { font-size: 100px; margin-bottom: 30px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 0 20px rgba(255, 77, 109, 0.4)); }
+        .shake { animation: shake 0.15s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0) rotate(-5deg); }
+            20%, 80% { transform: translate3d(4px, 0, 0) rotate(5deg); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0) rotate(-5deg); }
+            40%, 60% { transform: translate3d(6px, 0, 0) rotate(5deg); }
+        }
+        .instruction { font-size: 1.1rem; color: #ffb3c6; margin-bottom: 15px; }
+        .progress-bar-container { width: 80%; max-width: 300px; background: #333; border-radius: 20px; padding: 4px; }
+        .progress-bar { height: 12px; background: linear-gradient(90deg, #ff4d6d, #ff8fa3); border-radius: 20px; width: 0%; transition: width 0.1s ease; }
+        .hidden { display: none !important; }
+
+        /* --- MÀN HÌNH 2: NỘI DUNG --- */
+        #main-content { padding: 40px 20px; text-align: center; min-height: 100vh; opacity: 0; transform: translateY(20px); transition: all 1s ease-in-out; position: relative; z-index: 10; }
+        #main-content.visible { opacity: 1; transform: translateY(0); }
+        h1 { color: #ff4d6d; font-size: 2rem; margin-bottom: 20px; }
+        .message { font-size: 1.05rem; line-height: 1.7; color: #d3d3d3; margin-bottom: 40px; }
+        .highlight { color: #ff8fa3; font-weight: 600; }
+        .gallery { display: flex; flex-direction: column; align-items: center; gap: 35px; }
+        .polaroid { background: #ffffff; padding: 12px 12px 45px 12px; border-radius: 4px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); width: 90%; max-width: 340px; }
+        .polaroid img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+        .caption { color: #222; font-family: 'Courier New', monospace; font-weight: bold; margin-top: 15px; }
+
+        /* --- HIỆU ỨNG ICON BAY VĨNH VIỄN --- */
+        .bg-floating-icon {
+            position: fixed;
+            bottom: -50px;
+            z-index: -1; /* Nằm dưới ảnh và chữ */
+            pointer-events: none;
+            opacity: 0.5;
+            animation: floatUp linear forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop><source src="nhạc.mp4" type="audio/mpeg"></audio>
+
+    <div id="unboxing-screen">
+        <div class="instruction" id="instruction-text">Chạm liên tục vào hộp để mở! ❤️</div>
+        <div class="box-wrapper" id="gift-box">🎁</div>
+        <div class="progress-bar-container"><div class="progress-bar" id="progress"></div></div>
+    </div>
+
+    <div id="main-content" class="hidden">
+        <h1>Happy Birthday! 🎂</h1>
+        <p class="message">Ngày Đặc Biệt 9 Tháng 5 2026 ❤️❤️.<br><br>
+            Chúc mừng sinh nhật người thương của anh. Dù hôm nay chúng mình không thể cùng nhau thổi nến hay nắm tay đi dạo, nhưng em hãy tin rằng <span class="highlight">trái tim anh luôn hướng về phía em</span>. Cảm ơn em vì đã luôn kiên trì và mạnh mẽ cùng anh vượt qua những khoảng cách địa lý. <br><br>
+            khoảng cách bao nhiêu km cũng chỉ là những con số thôi. Anh vẫn yêu và nhớ em rất nhiều!.
+            Hãy cùng anh đi tiếp trên hành trình mà <span class="highlight"> chúng mình đã bên nhau 91 ngày.</span> Anh tin rằng những ngày tháng sắp tới sẽ còn tuyệt vời hơn nữa, và anh mong rằng chúng ta sẽ sớm được gặp nhau để cùng nhau tạo ra thêm nhiều kỷ niệm đẹp. <br><br> 
+                Chúc em có một ngày sinh nhật thật vui vẻ, tràn ngập tiếng cười và hạnh phúc.<span class="highlight">  Mãi Mãi yêu anh nhé! <br><br> 
+                       <span class="highlight">  Anh yêu em rất nhiều! ❤️❤️
+        </p>
+        <div class="gallery">
+            <div class="polaroid">
+                <img src="ảnh/haru 1.jpg" alt="Xinh đẹp 1">
+                <div class="caption">#1</div>
+            </div>
+            <div class="polaroid">
+                <img src="ảnh/haru 2.jpg" alt="Xinh đẹp 2">
+                <div class="caption">#2</div>
+            </div>
+            <div class="polaroid">
+                <img src="ảnh/haru 3.jpg" alt="Xinh đẹp 3">
+                <div class="caption">#3</div>
+            </div>
+            <div class="polaroid">
+                <img src="ảnh/haru 4.jpg" alt="Xinh đẹp 4">
+                <div class="caption">#4</div>
+            </div>
+            <div class="polaroid">
+                <img src="ảnh/haru 5.jpg" alt="Xinh đẹp 5">
+                <div class="caption">#5</div>
+            </div>
+            <div class="polaroid">
+                <img src="ảnh/haru 6.jpg" alt="Xinh đẹp 6">
+                <div class="caption">#6</div>
+            </div>
+            <div class="polaroid">
+                <img src="ảnh/haru 7.jpg" alt="Xinh đẹp 7">
+                <div class="caption">#7</div>
+             <div class="polaroid">
+                <img src="ảnh/haru 8.jpg" alt="Xinh đẹp 8">
+                <div class="caption">#8</div>
+            </div>
+             <div class="polaroid">
+                <img src="ảnh/haru 9.jpg" alt="Xinh đẹp 9">
+                <div class="caption">#9</div>
+            </div>
+             <div class="polaroid">
+                <img src="ảnh/haru 10.jpg" alt="Xinh đẹp 10">
+                <div class="caption">#10</div>
+            </div>
+             <div class="polaroid">
+                <img src="ảnh/haru 11.jpg" alt="Xinh đẹp 11">
+                <div class="caption">My Love❤️❤️</div>
+            </div>
+        
+        </div>
+
+
+        <div class="signature">- <span class="highlight">❤️‍🔥Minh Kiệt❤️‍🔥</span> -</div>
+    </div>
+
+    <script>
+        const giftBox = document.getElementById('gift-box');
+        const progress = document.getElementById('progress');
+        const unboxingScreen = document.getElementById('unboxing-screen');
+        const mainContent = document.getElementById('main-content');
+        const instructionText = document.getElementById('instruction-text');
+        
+        let taps = 0;
+        const requiredTaps = 6;  
+        function handleTap(e) {
+            if (taps < requiredTaps) {
+                taps++;
+                progress.style.width = (taps / requiredTaps) * 100 + '%';
+                giftBox.classList.remove('shake');
+                void giftBox.offsetWidth;
+                giftBox.classList.add('shake');
+                if (taps === requiredTaps) setTimeout(openGift, 400);
+            }
+          
+        }
+        
+
+        giftBox.addEventListener('mousedown', handleTap);
+        giftBox.addEventListener('touchstart', (e) => { e.preventDefault(); handleTap(); }, {passive: true});
+
+        function openGift() {
+            document.getElementById('bg-music').play().catch(() => {});
+            unboxingScreen.style.opacity = '0';
+            setTimeout(() => {
+                unboxingScreen.classList.add('hidden');
+                mainContent.classList.remove('hidden');
+                setTimeout(() => {
+                    mainContent.classList.add('visible');
+                    // GỌI HÀM BAY ICON Ở ĐÂY
+                    startInfiniteHearts(); 
+                }, 100);
+            }, 800);
+        }
+
+        function startInfiniteHearts() {
+            const icons = ['❤️', '💖', '✨', '🌸', '🎈', '💝'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'bg-floating-icon';
+                heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                const size = Math.random() * 20 + 15;
+                heart.style.fontSize = size + 'px';
+                const duration = Math.random() * 4 + 4;
+                heart.style.animationDuration = duration + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), duration * 1000);
+            }, 400); // Cứ 0.4 giây tạo 1 icon
+        }
+    </script>
+</body>
+</html>
